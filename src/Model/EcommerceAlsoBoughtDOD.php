@@ -22,7 +22,6 @@ use Sunnysideup\Ecommerce\Pages\Product;
  */
 class EcommerceAlsoBoughtDOD extends Extension
 {
-
     private static $minimum_strength = 20;
 
     private static $many_many = [
@@ -40,6 +39,8 @@ class EcommerceAlsoBoughtDOD extends Extension
         'BoughtFor' => Product::class,
     ];
 
+
+
     public function updateCMSFields(FieldList $fields)
     {
         $owner = $this->getOwner();
@@ -54,8 +55,6 @@ class EcommerceAlsoBoughtDOD extends Extension
                             'Also Bought Products',
                             $owner->EcommerceAlsoBoughtProducts(),
                             GridFieldConfigForProducts::create()
-                                ->removeComponentsByType(GridFieldArchiveAction::class)
-                                ->removeComponentsByType((GridFieldAddExistingAutocompleter::class))
                         ),
                     ]
                 );
@@ -107,34 +106,36 @@ class EcommerceAlsoBoughtDOD extends Extension
 
         return $list;
     }
-
-    public function requireDefaultRecords()
+    public function augmentDatabase(): void
     {
+
+        // Default join table format is {OwnerClass}_{RelationName}
+        DB::require_index(
+            'Product_EcommerceAlsoBoughtProducts',
+            'Strength',
+            [
+                'type' => 'index',
+                'columns' => ['Strength'],
+            ]
+        );
         DB::require_index(
             'Product_EcommerceAlsoBoughtProducts',
             'AutomaticallyAdded',
             [
                 'type' => 'index',
                 'columns' => ['AutomaticallyAdded'],
-            ],
+            ]
         );
         DB::require_index(
-            'Product_EcommerceAlsoBoughtProducts', // Table name
-            'Strength',  // Field name
-            [
-                'type' => 'index',
-                'columns' => ['Strength'],
-            ],
-        );
-        DB::require_index(
-            'Product_EcommerceAlsoBoughtProducts', // Table name
-            'UserAddedAfterwards',  // Field name
+            'Product_EcommerceAlsoBoughtProducts',
+            'PercentageAddedAfterwards',
             [
                 'type' => 'index',
                 'columns' => ['PercentageAddedAfterwards'],
-            ],
+            ]
         );
     }
+
 
     public function EcommerceAlsoBoughtProducts()
     {
