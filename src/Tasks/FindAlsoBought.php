@@ -45,9 +45,10 @@ class FindAlsoBought extends BuildTask
      */
     private static float $decay_rate = 0.0005;
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $this->runOnDemand();
+        return Command::SUCCESS;
     }
 
     /**
