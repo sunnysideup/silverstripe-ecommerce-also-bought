@@ -78,7 +78,7 @@ class EcommerceAlsoBoughtDOD extends Extension
         }
 
         $list = $owner->getManyManyComponents('EcommerceAlsoBoughtProducts')
-            ->where(['Product_EcommerceAlsoBoughtProducts.Strength > ' . $minStrength])
+            ->where(['Product_EcommerceAlsoBoughtProducts.Strength > ' . (float) $minStrength])
             ->orderBy('Product_EcommerceAlsoBoughtProducts.Strength DESC');
 
         return $this->addAllowPurchaseFilter($list);

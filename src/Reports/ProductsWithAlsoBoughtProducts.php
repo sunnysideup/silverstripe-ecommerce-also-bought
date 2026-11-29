@@ -1,8 +1,9 @@
 <?php
 
-namespace Sunnysideup\Ecommerce\Reports;
+namespace Sunnysideup\EcommerceAlsoBought\Reports;
 
 use Override;
+use Sunnysideup\Ecommerce\Reports\EcommerceProductReportTrait;
 use SilverStripe\Reports\Report;
 use Sunnysideup\Ecommerce\Pages\Product;
 
@@ -13,7 +14,7 @@ use Sunnysideup\Ecommerce\Pages\Product;
  * @package: ecommerce
  * @sub-package: reports
  */
-class ProductsWithBoughtProducts extends Report
+class ProductsWithAlsoBoughtProducts extends Report
 {
     use EcommerceProductReportTrait;
 
