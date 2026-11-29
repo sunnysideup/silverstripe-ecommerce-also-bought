@@ -29,9 +29,9 @@ class FindAlsoBought extends BuildTask
 
     protected string $title = 'Find also bought products';
 
-    private static $description = 'Uses the order history to find products that are often bought together.';
+    protected static string $description = 'Uses the order history to find products that are often bought together.';
 
-    protected static $commandName = 'findalsobought';
+    protected static string $commandName = 'findalsobought';
 
     private static $minimum_strength = 3;
 
@@ -132,14 +132,12 @@ class FindAlsoBought extends BuildTask
                     if ($otherProduct && $otherProduct->exists()) {
                         // added after main item ...
                         // or price is less than the price of the main item (by 1.5 times)
-                        if (! isset($links[$otherProduct->ID])) {
-                            $links[$otherProduct->ID] = [
-                                'Strength' => 0,
-                                'AutomaticallyAdded' => 1,
-                                'PercentageAddedAfterwards' => 0,
-                                'Count' => 0,
-                            ];
-                        }
+                        $links[$otherProduct->ID] ??= [
+                            'Strength' => 0,
+                            'AutomaticallyAdded' => 1,
+                            'PercentageAddedAfterwards' => 0,
+                            'Count' => 0,
+                        ];
 
                         if ($orderItem->ID > $myOrderItem->ID) {
                             $countAfter++;
