@@ -130,7 +130,7 @@ class EcommerceAlsoBoughtDOD extends Extension
         );
         DB::require_index(
             'Product_EcommerceAlsoBoughtProducts', // Table name
-            'UserAddedAfterwards',  // Field name
+            'PercentageAddedAfterwards',
             [
                 'type' => 'index',
                 'columns' => ['PercentageAddedAfterwards'],
