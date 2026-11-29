@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\EcommerceAlsoBought\Tasks;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\ORM\DB;
@@ -20,11 +23,11 @@ class FindAlsoBought extends BuildTask
 {
     protected $verbose = true;
 
-    protected $title = 'Find also bought products';
+    protected string $title = 'Find also bought products';
 
-    protected $description = 'Uses the order history to find products that are often bought together.';
+    protected static string $description = 'Uses the order history to find products that are often bought together.';
 
-    private static $segment = 'findalsobought';
+    protected static string $commandName = 'findalsobought';
 
     private static $minimum_strength = 3;
 
@@ -58,7 +61,7 @@ class FindAlsoBought extends BuildTask
         $this->run(null);
     }
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $products = Product::get()
             ->innerJoin('OrderItem', 'OrderItem.BuyableID = Product.ID')
@@ -84,6 +87,7 @@ class FindAlsoBought extends BuildTask
         if ($this->verbose) {
             DB::alteration_message('Finished', 'created');
         }
+        return Command::SUCCESS;
     }
 
     protected function findAlsoBought(BuyableModel $product): array
@@ -91,7 +95,7 @@ class FindAlsoBought extends BuildTask
         $lambda = Config::inst()->get(FindAlsoBought::class, 'decay_rate') * -1;
         $links = [];
         $orderIds = $this->getOrderIds($product);
-        if (!empty($orderIds)) {
+        if ($orderIds !== []) {
             foreach ($orderIds as $orderId) {
                 $orderItems = OrderItem::get()->filter(['OrderID' => $orderId]);
                 $myOrderItem = $orderItems->filter(['BuyableID' => $product->ID])->first();
@@ -107,14 +111,12 @@ class FindAlsoBought extends BuildTask
                     if ($otherProduct && $otherProduct->exists()) {
                         // added after main item ...
                         // or price is less than the price of the main item (by 1.5 times)
-                        if (! isset($links[$otherProduct->ID])) {
-                            $links[$otherProduct->ID] = [
-                                'Strength' => 0,
-                                'AutomaticallyAdded' => 1,
-                                'PercentageAddedAfterwards' => 0,
-                                'Count' => 0,
-                            ];
-                        }
+                        $links[$otherProduct->ID] ??= [
+                            'Strength' => 0,
+                            'AutomaticallyAdded' => 1,
+                            'PercentageAddedAfterwards' => 0,
+                            'Count' => 0,
+                        ];
                         if ($orderItem->ID > $myOrderItem->ID) {
                             $countAfter++;
                         } else {

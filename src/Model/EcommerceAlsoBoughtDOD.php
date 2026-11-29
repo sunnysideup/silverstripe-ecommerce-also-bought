@@ -5,10 +5,8 @@ namespace Sunnysideup\EcommerceAlsoBought\Model;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\DB;
-use SilverStripe\Versioned\GridFieldArchiveAction;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 use Sunnysideup\Ecommerce\Forms\Gridfield\Configs\GridFieldConfigForProducts;
 use Sunnysideup\Ecommerce\Pages\Product;
@@ -16,7 +14,7 @@ use Sunnysideup\Ecommerce\Pages\Product;
 /**
  * Class \Sunnysideup\EcommerceAlsoBought\Model\EcommerceAlsoBoughtDOD
  *
- * @property \Sunnysideup\Ecommerce\Pages\Product|\Sunnysideup\EcommerceAlsoBought\Model\EcommerceAlsoBoughtDOD $owner
+ * @property \Sunnysideup\Ecommerce\Pages\Product|EcommerceAlsoBoughtDOD $owner
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Pages\Product[] EcommerceAlsoBoughtProducts()
  * @method \SilverStripe\ORM\ManyManyList|\Sunnysideup\Ecommerce\Pages\Product[] BoughtFor()
  */
@@ -27,6 +25,7 @@ class EcommerceAlsoBoughtDOD extends Extension
     private static $many_many = [
         'EcommerceAlsoBoughtProducts' => Product::class,
     ];
+
     private static $many_many_extraFields = [
         'EcommerceAlsoBoughtProducts' => [
             'Strength' => 'Float',
@@ -106,6 +105,7 @@ class EcommerceAlsoBoughtDOD extends Extension
 
         return $list;
     }
+
     public function augmentDatabase(): void
     {
 
