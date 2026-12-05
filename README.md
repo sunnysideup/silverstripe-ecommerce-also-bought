@@ -8,11 +8,9 @@
 [![License](https://poser.pugx.org/sunnysideup/ecommerce-also-bought/license)](https://packagist.org/packages/sunnysideup/ecommerce-also-bought)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/ecommerce-also-bought/d/monthly)](https://packagist.org/packages/sunnysideup/ecommerce-also-bought)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/ecommerce-also-bought/classes.xhtml)
+run `dev/tasks/findalsobought` to create a list of Also Boughts.
 
 ## Requirements
 
